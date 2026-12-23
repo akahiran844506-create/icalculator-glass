@@ -6,6 +6,8 @@
   <title>iCalculator Glass</title>
   <style>
     :root {
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
       --glass-shell: rgba(22, 24, 34, 0.38);
       --glass-border: rgba(255, 255, 255, 0.22);
       --glass-highlight: rgba(255, 255, 255, 0.34);
@@ -46,7 +48,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+      padding: 0;
       position: relative;
       /* Static pre-composited radial gradients: zero GPU blur cost = 60/120fps on Android */
       background:
@@ -59,18 +61,13 @@
     .app {
       position: relative;
       width: 100%;
-      max-width: 396px;
+      height: 100%;
+      max-width: 100%;
       max-height: 100%;
-      background: var(--glass-shell);
+      background: rgba(16, 18, 28, 0.26);
       backdrop-filter: blur(24px) saturate(165%);
       -webkit-backdrop-filter: blur(24px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-radius: 40px;
-      padding: 16px 16px 18px;
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.55),
-        inset 0 1.5px 1px var(--glass-highlight),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 14px);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -84,12 +81,30 @@
       border-radius: inherit;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.12) 0%,
         rgba(255, 255, 255, 0.02) 40%,
         rgba(255, 255, 255, 0) 65%,
-        rgba(255, 255, 255, 0.06) 100%
+        rgba(255, 255, 255, 0.05) 100%
       );
       pointer-events: none;
+    }
+
+    @media (min-width: 560px) {
+      body {
+        padding: 18px;
+      }
+      .app {
+        max-width: 410px;
+        height: min(820px, 100%);
+        background: var(--glass-shell);
+        border: 1px solid var(--glass-border);
+        border-radius: 40px;
+        padding: 18px 18px 20px;
+        box-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.55),
+          inset 0 1.5px 1px var(--glass-highlight),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      }
     }
 
     .topbar {
@@ -215,18 +230,19 @@
       display: inline-block;
     }
 
-    /* iPhone Display */
+    /* iPhone Display: expands naturally on tall screens, shrinks gracefully on compact screens */
     .display {
       position: relative;
       z-index: 2;
-      min-height: 116px;
-      padding: 8px 6px 12px;
+      flex: 1 1 auto;
+      min-height: 76px;
+      padding: 6px 4px 10px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       text-align: right;
       gap: 4px;
-      flex-shrink: 0;
+      overflow: hidden;
     }
 
     .expr-row {
@@ -269,7 +285,7 @@
     }
 
     .result {
-      font-size: 58px;
+      font-size: clamp(42px, 7.2vh, 64px);
       font-weight: 300;
       letter-spacing: -0.025em;
       line-height: 1.06;
@@ -280,9 +296,9 @@
       transition: font-size 0.08s ease, color 0.12s ease;
     }
 
-    .result.len-md { font-size: 44px; }
-    .result.len-lg { font-size: 33px; }
-    .result.len-xl { font-size: 25px; }
+    .result.len-md { font-size: clamp(34px, 5.6vh, 46px); }
+    .result.len-lg { font-size: clamp(26px, 4.3vh, 34px); }
+    .result.len-xl { font-size: clamp(20px, 3.3vh, 26px); }
 
     .result.error {
       font-size: 22px;
@@ -302,8 +318,8 @@
       z-index: 2;
       display: none;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: clamp(5px, 0.9vh, 7px);
+      margin-bottom: clamp(7px, 1.1vh, 10px);
       flex-shrink: 0;
     }
 
@@ -314,16 +330,16 @@
     .memory-row, .sci-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
+      gap: clamp(5px, 1.6vw, 7px);
     }
 
     .sci-key, .mem-btn {
-      height: 36px;
+      height: clamp(30px, 4.3vh, 38px);
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: var(--sci-bg);
       color: rgba(255, 255, 255, 0.92);
-      font-size: 13px;
+      font-size: clamp(11.5px, 1.7vh, 13.5px);
       font-weight: 500;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -347,7 +363,7 @@
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 11px;
+      gap: clamp(8px, 2.6vw, 12px);
       flex-shrink: 0;
     }
 
@@ -355,9 +371,9 @@
       border: 1px solid rgba(255, 255, 255, 0.17);
       background: var(--digit-bg);
       color: var(--text);
-      font-size: 27px;
+      font-size: clamp(22px, 3.6vh, 29px);
       font-weight: 400;
-      height: 70px;
+      height: clamp(54px, 8.8vh, 80px);
       border-radius: 999px;
       cursor: pointer;
       display: flex;
@@ -415,34 +431,48 @@
       padding-left: 28px;
     }
 
+    .app.scientific .keypad {
+      gap: clamp(6px, 1.9vw, 9px);
+    }
+
     .app.scientific button.key {
-      height: 58px;
-      font-size: 24px;
+      height: clamp(44px, 6.6vh, 60px);
+      font-size: clamp(19px, 2.9vh, 24px);
+    }
+
+    .app.scientific button.key.top-fn {
+      font-size: clamp(16px, 2.4vh, 20px);
+    }
+
+    .app.scientific button.key.op {
+      font-size: clamp(22px, 3.2vh, 27px);
     }
 
     .app.scientific .display {
-      min-height: 92px;
-      padding: 4px 6px 8px;
+      min-height: 62px;
+      padding: 4px 4px 6px;
     }
 
     .app.scientific .result {
-      font-size: 46px;
+      font-size: clamp(32px, 5.2vh, 46px);
     }
 
-    .app.scientific .result.len-md { font-size: 36px; }
-    .app.scientific .result.len-lg { font-size: 28px; }
-    .app.scientific .result.len-xl { font-size: 22px; }
+    .app.scientific .result.len-md { font-size: clamp(26px, 4.1vh, 36px); }
+    .app.scientific .result.len-lg { font-size: clamp(21px, 3.3vh, 28px); }
+    .app.scientific .result.len-xl { font-size: clamp(17px, 2.7vh, 22px); }
 
     /* Frosted Glass History Sheet */
     .history-panel {
       position: absolute;
       inset: 0;
       z-index: 20;
-      background: rgba(14, 16, 26, 0.82);
+      background: rgba(14, 16, 26, 0.86);
       backdrop-filter: blur(28px) saturate(170%);
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       display: flex;
       flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
       transform: translateY(100%);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       border-radius: inherit;
@@ -512,7 +542,7 @@
 
     .toast {
       position: absolute;
-      top: 58px;
+      top: calc(var(--safe-top) + 56px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(255, 255, 255, 0.22);
@@ -533,30 +563,6 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 380px) {
-      .app {
-        padding: 12px 12px 14px;
-        border-radius: 32px;
-      }
-      .keypad {
-        gap: 9px;
-      }
-      button.key {
-        height: 60px;
-        font-size: 24px;
-      }
-      .app.scientific button.key {
-        height: 50px;
-        font-size: 21px;
-      }
-      button.key.zero {
-        padding-left: 22px;
-      }
-      .result {
-        font-size: 48px;
-      }
     }
   </style>
 </head>

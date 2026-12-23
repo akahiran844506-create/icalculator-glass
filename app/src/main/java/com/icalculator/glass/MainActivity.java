@@ -6,11 +6,14 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -21,22 +24,22 @@ import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
 /**
- * Hardware-accelerated Activity hosting the offline iCalculator Glass web app.
+ * Hardware-accelerated edge-to-edge Activity hosting the offline iCalculator Glass web app.
  */
 public class MainActivity extends Activity {
 
     private WebView webView;
     private OnBackInvokedCallback backCallback;
+    private float safeTopDp = 0f;
+    private float safeBottomDp = 0f;
+    private boolean pageLoaded = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Window window = getWindow();
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        window.setStatusBarColor(Color.parseColor("#090b14"));
-        window.setNavigationBarColor(Color.parseColor("#05060b"));
+        enableEdgeToEdge();
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#090b14"));
@@ -54,7 +57,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setTextZoom(100);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.addJavascriptInterface(new AndroidBridge(this, webView), "AndroidBridge");
@@ -65,9 +68,40 @@ public class MainActivity extends Activity {
                 String url = request.getUrl().toString();
                 return !url.startsWith("file:///android_asset/");
             }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageLoaded = true;
+                applySafeInsetsToWeb();
+            }
+        });
+
+        webView.setOnApplyWindowInsetsListener((v, windowInsets) -> {
+            float density = getResources().getDisplayMetrics().density;
+            if (density <= 0f) density = 1f;
+
+            int topPx;
+            int bottomPx;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets bars = windowInsets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                topPx = bars.top;
+                bottomPx = bars.bottom;
+            } else {
+                topPx = windowInsets.getSystemWindowInsetTop();
+                bottomPx = windowInsets.getSystemWindowInsetBottom();
+            }
+
+            safeTopDp = topPx / density;
+            safeBottomDp = bottomPx / density;
+            if (pageLoaded) {
+                applySafeInsetsToWeb();
+            }
+            return windowInsets;
         });
 
         setContentView(webView);
+        webView.requestApplyInsets();
         webView.loadUrl("file:///android_asset/index.html");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -75,6 +109,39 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void enableEdgeToEdge() {
+        Window window = getWindow();
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false);
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsAppearance(0,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+            }
+        } else {
+            View decor = window.getDecorView();
+            decor.setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+    }
+
+    private void applySafeInsetsToWeb() {
+        if (webView == null) return;
+        String js = String.format(
+                java.util.Locale.US,
+                "(function(){var r=document.documentElement.style;r.setProperty('--safe-top','%.2fpx');r.setProperty('--safe-bottom','%.2fpx');})();",
+                safeTopDp, safeBottomDp);
+        webView.evaluateJavascript(js, null);
     }
 
     private void handleBackAction() {
