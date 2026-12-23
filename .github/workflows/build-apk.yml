@@ -27,22 +27,35 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Android release keystore
+      - name: Configure Android release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           KEYSTORE_PATH="${RUNNER_TEMP}/release.keystore"
-          keytool -genkeypair -v \
-            -keystore "$KEYSTORE_PATH" \
-            -alias icalculator \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -storepass "icalcglass123" \
-            -keypass "icalcglass123" \
-            -dname "CN=iCalculator Glass, OU=Mobile, O=iCalculator, L=App, S=Dev, C=IN"
-          echo "KEYSTORE_FILE=${KEYSTORE_PATH}" >> "$GITHUB_ENV"
-          echo "KEYSTORE_PASSWORD=icalcglass123" >> "$GITHUB_ENV"
-          echo "KEY_ALIAS=icalculator" >> "$GITHUB_ENV"
-          echo "KEY_PASSWORD=icalcglass123" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+            echo "KEYSTORE_FILE=${KEYSTORE_PATH}" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=${SECRET_KS_PASS}" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=${SECRET_KEY_ALIAS}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=${SECRET_KEY_PASS}" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_PATH" \
+              -alias icalculator \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "icalcglass123" \
+              -keypass "icalcglass123" \
+              -dname "CN=iCalculator Glass, OU=Mobile, O=iCalculator, L=App, S=Dev, C=IN"
+            echo "KEYSTORE_FILE=${KEYSTORE_PATH}" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=icalcglass123" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=icalculator" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=icalcglass123" >> "$GITHUB_ENV"
+          fi
 
       - name: Build signed Release APK
         run: gradle assembleRelease --no-daemon
@@ -66,5 +79,5 @@ jobs:
           TAG="v1.0.${{ github.run_number }}"
           gh release create "$TAG" dist/iCalculator-Glass.apk \
             --title "iCalculator Glass ${TAG}" \
-            --notes "Signed Android Release APK for iCalculator Glass (iPhone Liquid Glass UI, Basic & Scientific modes, custom app icon)." \
+            --notes "Signed Android Release APK for iCalculator Glass (persistent signing key, edge-to-edge full screen, Liquid Glass themes in Settings)." \
             --latest

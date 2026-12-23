@@ -33,13 +33,15 @@ public class MainActivity extends Activity {
     private float safeTopDp = 0f;
     private float safeBottomDp = 0f;
     private boolean pageLoaded = false;
+    private boolean immersiveMode = false;
+    private boolean lightSystemBars = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        enableEdgeToEdge();
+        applyWindowBars();
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#090b14"));
@@ -56,7 +58,7 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        settings.setUseWideViewPort(true);
+        settings.setUseWideViewPort(false);
         settings.setTextZoom(100);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
@@ -92,8 +94,8 @@ public class MainActivity extends Activity {
                 bottomPx = windowInsets.getSystemWindowInsetBottom();
             }
 
-            safeTopDp = topPx / density;
-            safeBottomDp = bottomPx / density;
+            safeTopDp = immersiveMode ? 0f : (topPx / density);
+            safeBottomDp = immersiveMode ? 0f : (bottomPx / density);
             if (pageLoaded) {
                 applySafeInsetsToWeb();
             }
@@ -111,8 +113,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && immersiveMode) {
+            applyWindowBars();
+        }
+    }
+
     @SuppressWarnings("deprecation")
-    private void enableEdgeToEdge() {
+    private void applyWindowBars() {
         Window window = getWindow();
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(Color.TRANSPARENT);
@@ -122,16 +132,32 @@ public class MainActivity extends Activity {
             window.setDecorFitsSystemWindows(false);
             WindowInsetsController controller = window.getInsetsController();
             if (controller != null) {
-                controller.setSystemBarsAppearance(0,
-                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+                int lightMask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(lightSystemBars ? lightMask : 0, lightMask);
+                if (immersiveMode) {
+                    controller.setSystemBarsBehavior(
+                            WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    controller.hide(WindowInsets.Type.systemBars());
+                } else {
+                    controller.show(WindowInsets.Type.systemBars());
+                }
             }
         } else {
             View decor = window.getDecorView();
-            decor.setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            if (immersiveMode) {
+                flags |= View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+            }
+            if (lightSystemBars && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                        | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            decor.setSystemUiVisibility(flags);
         }
     }
 
@@ -147,7 +173,7 @@ public class MainActivity extends Activity {
     private void handleBackAction() {
         if (webView != null) {
             webView.evaluateJavascript(
-                    "(function(){ return window.closeHistoryIfOpen ? window.closeHistoryIfOpen() : false; })()",
+                    "(function(){ return window.closeOverlayIfOpen ? window.closeOverlayIfOpen() : false; })()",
                     value -> {
                         if (!"true".equals(value)) {
                             finish();
@@ -181,9 +207,9 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Native bridge for clipboard copy and fast tactile key haptics.
+     * Native bridge for clipboard copy, haptics, immersive fullscreen, and status bar tint.
      */
-    public static class AndroidBridge {
+    public class AndroidBridge {
         private final Context context;
         private final View view;
 
@@ -202,7 +228,7 @@ public class MainActivity extends Activity {
                     return true;
                 }
             } catch (Exception ignored) {
-                // Fall back to JS clipboard if needed
+                // Fall back to JS clipboard
             }
             return false;
         }
@@ -213,6 +239,23 @@ public class MainActivity extends Activity {
                     HapticFeedbackConstants.KEYBOARD_TAP,
                     HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING
             ));
+        }
+
+        @JavascriptInterface
+        public void setImmersive(boolean enabled) {
+            view.post(() -> {
+                immersiveMode = enabled;
+                applyWindowBars();
+                view.requestApplyInsets();
+            });
+        }
+
+        @JavascriptInterface
+        public void setLightSystemBars(boolean isLight) {
+            view.post(() -> {
+                lightSystemBars = isLight;
+                applyWindowBars();
+            });
         }
     }
 }

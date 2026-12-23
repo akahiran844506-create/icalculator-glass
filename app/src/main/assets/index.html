@@ -8,22 +8,121 @@
     :root {
       --safe-top: env(safe-area-inset-top, 12px);
       --safe-bottom: env(safe-area-inset-bottom, 14px);
-      --glass-shell: rgba(22, 24, 34, 0.38);
+      --bg-backdrop:
+        radial-gradient(circle at 86% 12%, rgba(255, 123, 41, 0.56) 0%, rgba(255, 46, 99, 0.24) 28%, rgba(255, 46, 99, 0) 56%),
+        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.52) 0%, rgba(79, 70, 229, 0.26) 32%, rgba(79, 70, 229, 0) 62%),
+        radial-gradient(circle at 58% 50%, rgba(168, 85, 247, 0.28) 0%, rgba(168, 85, 247, 0) 50%),
+        linear-gradient(160deg, #161838 0%, #090b14 55%, #05060b 100%);
+      --glass-shell: rgba(18, 20, 32, 0.28);
+      --glass-card-desktop: rgba(22, 24, 34, 0.40);
       --glass-border: rgba(255, 255, 255, 0.22);
       --glass-highlight: rgba(255, 255, 255, 0.34);
-      --digit-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.09) 100%);
+      --digit-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.09) 100%);
       --digit-active: rgba(255, 255, 255, 0.28);
+      --digit-border: rgba(255, 255, 255, 0.18);
       --fn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.22) 100%);
       --fn-active: rgba(255, 255, 255, 0.46);
-      --sci-bg: rgba(255, 255, 255, 0.10);
-      --sci-active: rgba(255, 255, 255, 0.22);
-      --op-bg: linear-gradient(180deg, rgba(255, 173, 40, 0.88) 0%, rgba(255, 149, 0, 0.78) 100%);
-      --op-active: rgba(255, 195, 90, 0.96);
-      --op-selected-bg: rgba(255, 255, 255, 0.94);
+      --fn-text: #ffffff;
+      --sci-bg: rgba(255, 255, 255, 0.11);
+      --sci-active: rgba(255, 255, 255, 0.24);
+      --op-bg: linear-gradient(180deg, rgba(255, 173, 40, 0.90) 0%, rgba(255, 149, 0, 0.80) 100%);
+      --op-active: rgba(255, 195, 90, 0.98);
+      --op-border: rgba(255, 215, 150, 0.48);
+      --op-shadow: rgba(255, 149, 0, 0.30);
+      --op-selected-bg: rgba(255, 255, 255, 0.95);
       --op-selected-text: #ff9f0a;
+      --op-text: #ffffff;
+      --panel-bg: rgba(14, 16, 26, 0.88);
+      --surface-chip: rgba(255, 255, 255, 0.11);
+      --surface-chip-border: rgba(255, 255, 255, 0.18);
       --text: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.62);
+      --text-muted: rgba(255, 255, 255, 0.64);
       --danger: #ff7b7b;
+      --accent-soft: rgba(255, 159, 10, 0.22);
+      --accent-border: rgba(255, 159, 10, 0.50);
+      --accent-text: #ffd089;
+    }
+
+    /* Theme: Crystal Clear Light */
+    body[data-theme="crystal"] {
+      --bg-backdrop:
+        radial-gradient(circle at 85% 15%, rgba(255, 180, 120, 0.52) 0%, rgba(255, 180, 120, 0) 52%),
+        radial-gradient(circle at 15% 85%, rgba(125, 211, 252, 0.62) 0%, rgba(125, 211, 252, 0) 56%),
+        radial-gradient(circle at 55% 48%, rgba(196, 181, 253, 0.52) 0%, rgba(196, 181, 253, 0) 54%),
+        linear-gradient(160deg, #eef4ff 0%, #dce7f8 55%, #e8efff 100%);
+      --glass-shell: rgba(255, 255, 255, 0.34);
+      --glass-card-desktop: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-highlight: rgba(255, 255, 255, 0.88);
+      --digit-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.42) 100%);
+      --digit-active: rgba(255, 255, 255, 0.86);
+      --digit-border: rgba(255, 255, 255, 0.78);
+      --fn-bg: linear-gradient(180deg, rgba(210, 224, 245, 0.72) 0%, rgba(190, 208, 236, 0.56) 100%);
+      --fn-active: rgba(210, 224, 245, 0.92);
+      --fn-text: #101828;
+      --sci-bg: rgba(255, 255, 255, 0.46);
+      --sci-active: rgba(255, 255, 255, 0.76);
+      --op-bg: linear-gradient(180deg, rgba(255, 159, 10, 0.94) 0%, rgba(245, 132, 0, 0.88) 100%);
+      --op-active: rgba(255, 179, 54, 0.98);
+      --op-border: rgba(255, 230, 190, 0.8);
+      --op-shadow: rgba(255, 149, 0, 0.25);
+      --op-selected-bg: #101828;
+      --op-selected-text: #ff9f0a;
+      --op-text: #ffffff;
+      --panel-bg: rgba(240, 246, 255, 0.90);
+      --surface-chip: rgba(255, 255, 255, 0.56);
+      --surface-chip-border: rgba(255, 255, 255, 0.75);
+      --text: #0f172a;
+      --text-muted: rgba(15, 23, 42, 0.62);
+      --danger: #dc2626;
+      --accent-soft: rgba(255, 159, 10, 0.16);
+      --accent-border: rgba(255, 159, 10, 0.48);
+      --accent-text: #c25e00;
+    }
+
+    /* Theme: Emerald Aurora */
+    body[data-theme="aurora"] {
+      --bg-backdrop:
+        radial-gradient(circle at 84% 14%, rgba(52, 211, 153, 0.50) 0%, rgba(16, 185, 129, 0) 54%),
+        radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.46) 0%, rgba(14, 116, 144, 0) 58%),
+        radial-gradient(circle at 52% 48%, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 52%),
+        linear-gradient(160deg, #071e26 0%, #051118 55%, #03090d 100%);
+      --op-bg: linear-gradient(180deg, rgba(16, 210, 150, 0.90) 0%, rgba(5, 150, 105, 0.84) 100%);
+      --op-active: rgba(52, 224, 172, 0.96);
+      --op-border: rgba(167, 243, 208, 0.48);
+      --op-shadow: rgba(16, 185, 129, 0.28);
+      --op-selected-text: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.22);
+      --accent-border: rgba(52, 211, 153, 0.50);
+      --accent-text: #6ee7b7;
+    }
+
+    /* Theme: Rose Gold Glass */
+    body[data-theme="rosegold"] {
+      --bg-backdrop:
+        radial-gradient(circle at 85% 14%, rgba(251, 146, 160, 0.52) 0%, rgba(244, 63, 94, 0) 54%),
+        radial-gradient(circle at 18% 86%, rgba(217, 70, 239, 0.40) 0%, rgba(168, 85, 247, 0) 58%),
+        radial-gradient(circle at 55% 48%, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 50%),
+        linear-gradient(160deg, #271022 0%, #140814 55%, #0b040c 100%);
+      --op-bg: linear-gradient(180deg, rgba(244, 114, 182, 0.90) 0%, rgba(225, 29, 72, 0.82) 100%);
+      --op-active: rgba(251, 146, 198, 0.96);
+      --op-border: rgba(253, 186, 218, 0.50);
+      --op-shadow: rgba(244, 63, 94, 0.28);
+      --op-selected-text: #e11d48;
+      --accent-soft: rgba(244, 114, 182, 0.22);
+      --accent-border: rgba(244, 114, 182, 0.50);
+      --accent-text: #fbcfe8;
+    }
+
+    /* Theme: Pure Obsidian AMOLED */
+    body[data-theme="obsidian"] {
+      --bg-backdrop:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0) 45%),
+        linear-gradient(180deg, #020203 0%, #000000 100%);
+      --glass-shell: rgba(0, 0, 0, 0.45);
+      --digit-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+      --fn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.18) 100%);
+      --panel-bg: rgba(8, 8, 10, 0.94);
     }
 
     * {
@@ -50,12 +149,7 @@
       justify-content: center;
       padding: 0;
       position: relative;
-      /* Static pre-composited radial gradients: zero GPU blur cost = 60/120fps on Android */
-      background:
-        radial-gradient(circle at 86% 12%, rgba(255, 123, 41, 0.55) 0%, rgba(255, 46, 99, 0.22) 28%, rgba(255, 46, 99, 0) 56%),
-        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.50) 0%, rgba(79, 70, 229, 0.25) 32%, rgba(79, 70, 229, 0) 62%),
-        radial-gradient(circle at 60% 52%, rgba(168, 85, 247, 0.28) 0%, rgba(168, 85, 247, 0) 50%),
-        linear-gradient(160deg, #161838 0%, #090b14 55%, #05060b 100%);
+      background: var(--bg-backdrop);
     }
 
     .app {
@@ -64,14 +158,13 @@
       height: 100%;
       max-width: 100%;
       max-height: 100%;
-      background: rgba(16, 18, 28, 0.26);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 14px);
+      background: var(--glass-shell);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      padding: calc(var(--safe-top) + 8px) 14px calc(var(--safe-bottom) + 12px);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      will-change: transform;
     }
 
     .app::before {
@@ -96,12 +189,12 @@
       .app {
         max-width: 410px;
         height: min(820px, 100%);
-        background: var(--glass-shell);
+        background: var(--glass-card-desktop);
         border: 1px solid var(--glass-border);
         border-radius: 40px;
         padding: 18px 18px 20px;
         box-shadow:
-          0 28px 70px rgba(0, 0, 0, 0.55),
+          0 28px 70px rgba(0, 0, 0, 0.45),
           inset 0 1.5px 1px var(--glass-highlight),
           inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       }
@@ -113,17 +206,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
       flex-shrink: 0;
     }
 
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .glass-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -135,16 +234,15 @@
 
     .glass-icon-btn:active {
       transform: scale(0.9);
-      background: rgba(255, 255, 255, 0.22);
     }
 
     .mode-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-chip-border);
       border-radius: 999px;
-      padding: 3px;
+      padding: 2.5px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
@@ -152,44 +250,37 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
     .mode-btn.active {
-      background: rgba(255, 255, 255, 0.24);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      background: rgba(255, 255, 255, 0.26);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .glass-chip {
       height: 32px;
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
       color: var(--text);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.03em;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.08s ease, background 0.12s ease;
+      transition: transform 0.08s ease;
     }
 
     .glass-chip:active {
       transform: scale(0.92);
-      background: rgba(255, 255, 255, 0.22);
     }
 
     .status-row {
@@ -199,7 +290,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 20px;
-      padding: 0 4px;
+      padding: 0 2px;
       font-size: 11px;
       color: var(--text-muted);
       flex-shrink: 0;
@@ -214,34 +305,34 @@
     .badge {
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-chip-border);
       font-weight: 600;
     }
 
     .badge.mem {
       display: none;
-      color: #ffd089;
-      border-color: rgba(255, 159, 10, 0.45);
-      background: rgba(255, 159, 10, 0.16);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
 
     .badge.mem.visible {
       display: inline-block;
     }
 
-    /* iPhone Display: expands naturally on tall screens, shrinks gracefully on compact screens */
+    /* Display: flex-grows on tall displays, compresses cleanly on small displays */
     .display {
       position: relative;
       z-index: 2;
       flex: 1 1 auto;
-      min-height: 76px;
-      padding: 6px 4px 10px;
+      min-height: 70px;
+      padding: 4px 4px 10px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       text-align: right;
-      gap: 4px;
+      gap: 3px;
       overflow: hidden;
     }
 
@@ -254,9 +345,9 @@
     }
 
     .backspace-mini {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.09);
-      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
+      color: var(--text);
       border-radius: 999px;
       height: 28px;
       padding: 0 11px;
@@ -266,17 +357,16 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.08s ease, background 0.12s ease;
+      transition: transform 0.08s ease;
     }
 
     .backspace-mini:active {
       transform: scale(0.9);
-      background: rgba(255, 255, 255, 0.22);
     }
 
     .expression {
       flex: 1;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 400;
       color: var(--text-muted);
       word-break: break-all;
@@ -285,31 +375,30 @@
     }
 
     .result {
-      font-size: clamp(42px, 7.2vh, 64px);
+      font-size: clamp(40px, 7.2vh, 64px);
       font-weight: 300;
       letter-spacing: -0.025em;
-      line-height: 1.06;
+      line-height: 1.05;
       word-break: break-all;
       user-select: text;
       cursor: pointer;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
       transition: font-size 0.08s ease, color 0.12s ease;
     }
 
-    .result.len-md { font-size: clamp(34px, 5.6vh, 46px); }
-    .result.len-lg { font-size: clamp(26px, 4.3vh, 34px); }
-    .result.len-xl { font-size: clamp(20px, 3.3vh, 26px); }
+    .result.len-md { font-size: clamp(32px, 5.5vh, 46px); }
+    .result.len-lg { font-size: clamp(25px, 4.2vh, 34px); }
+    .result.len-xl { font-size: clamp(19px, 3.2vh, 26px); }
 
     .result.error {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 500;
       color: var(--danger);
     }
 
     .preview {
       font-size: 15px;
-      min-height: 20px;
-      color: rgba(255, 255, 255, 0.54);
+      min-height: 19px;
+      color: var(--text-muted);
     }
 
     /* Scientific & Memory Glass Panel */
@@ -318,8 +407,8 @@
       z-index: 2;
       display: none;
       flex-direction: column;
-      gap: clamp(5px, 0.9vh, 7px);
-      margin-bottom: clamp(7px, 1.1vh, 10px);
+      gap: clamp(5px, 0.85vh, 7px);
+      margin-bottom: clamp(6px, 1vh, 10px);
       flex-shrink: 0;
     }
 
@@ -330,16 +419,16 @@
     .memory-row, .sci-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: clamp(5px, 1.6vw, 7px);
+      gap: clamp(5px, 1.5vw, 7px);
     }
 
     .sci-key, .mem-btn {
-      height: clamp(30px, 4.3vh, 38px);
+      height: clamp(29px, 4.1vh, 38px);
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--surface-chip-border);
       background: var(--sci-bg);
-      color: rgba(255, 255, 255, 0.92);
-      font-size: clamp(11.5px, 1.7vh, 13.5px);
+      color: var(--text);
+      font-size: clamp(11px, 1.65vh, 13.5px);
       font-weight: 500;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -352,37 +441,37 @@
     }
 
     .sci-key.active-shift {
-      background: rgba(255, 159, 10, 0.3);
-      border-color: rgba(255, 159, 10, 0.55);
-      color: #ffd599;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
     }
 
-    /* iPhone Circular Glass Keypad */
+    /* iPhone Circular Glass Keypad (auto-fit both width & height) */
     .keypad {
       position: relative;
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: clamp(8px, 2.6vw, 12px);
+      gap: clamp(8px, 2.4vw, 12px);
       flex-shrink: 0;
     }
 
     button.key {
-      border: 1px solid rgba(255, 255, 255, 0.17);
+      border: 1px solid var(--digit-border);
       background: var(--digit-bg);
       color: var(--text);
-      font-size: clamp(22px, 3.6vh, 29px);
+      font-size: clamp(22px, 3.5vh, 29px);
       font-weight: 400;
-      height: clamp(54px, 8.8vh, 80px);
+      height: min(clamp(50px, 8.2vh, 76px), calc((100vw - 60px) / 4));
       border-radius: 999px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.18),
+        0 6px 16px rgba(0, 0, 0, 0.14),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 2px rgba(0, 0, 0, 0.16);
+        inset 0 -1px 2px rgba(0, 0, 0, 0.12);
       transition: transform 0.06s ease, background 0.1s ease;
     }
 
@@ -393,12 +482,10 @@
 
     button.key.top-fn {
       background: var(--fn-bg);
-      border-color: rgba(255, 255, 255, 0.28);
-      font-size: 22px;
+      color: var(--fn-text);
+      border-color: var(--glass-highlight);
+      font-size: clamp(19px, 2.8vh, 23px);
       font-weight: 500;
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.16),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
     }
 
     button.key.top-fn:active {
@@ -407,12 +494,13 @@
 
     button.key.op {
       background: var(--op-bg);
-      border-color: rgba(255, 210, 140, 0.44);
-      font-size: 30px;
+      color: var(--op-text);
+      border-color: var(--op-border);
+      font-size: clamp(25px, 3.8vh, 31px);
       font-weight: 500;
       box-shadow:
-        0 8px 20px rgba(255, 149, 0, 0.28),
-        inset 0 1.5px 1px rgba(255, 240, 215, 0.55);
+        0 8px 20px var(--op-shadow),
+        inset 0 1.5px 1px rgba(255, 245, 225, 0.52);
     }
 
     button.key.op:active {
@@ -422,51 +510,76 @@
     button.key.op.selected {
       background: var(--op-selected-bg);
       color: var(--op-selected-text);
-      border-color: #ffffff;
+      border-color: var(--op-selected-bg);
     }
 
     button.key.zero {
       grid-column: span 2;
       justify-content: flex-start;
-      padding-left: 28px;
+      padding-left: clamp(22px, 7vw, 30px);
     }
 
     .app.scientific .keypad {
-      gap: clamp(6px, 1.9vw, 9px);
+      gap: clamp(6px, 1.8vw, 9px);
     }
 
     .app.scientific button.key {
-      height: clamp(44px, 6.6vh, 60px);
-      font-size: clamp(19px, 2.9vh, 24px);
+      height: min(clamp(41px, 6.2vh, 58px), calc((100vw - 60px) / 4));
+      font-size: clamp(18px, 2.8vh, 24px);
     }
 
     .app.scientific button.key.top-fn {
-      font-size: clamp(16px, 2.4vh, 20px);
+      font-size: clamp(15px, 2.3vh, 20px);
     }
 
     .app.scientific button.key.op {
-      font-size: clamp(22px, 3.2vh, 27px);
+      font-size: clamp(21px, 3.1vh, 26px);
     }
 
     .app.scientific .display {
-      min-height: 62px;
-      padding: 4px 4px 6px;
+      min-height: 54px;
+      padding: 2px 4px 6px;
     }
 
     .app.scientific .result {
-      font-size: clamp(32px, 5.2vh, 46px);
+      font-size: clamp(30px, 5vh, 44px);
     }
 
-    .app.scientific .result.len-md { font-size: clamp(26px, 4.1vh, 36px); }
-    .app.scientific .result.len-lg { font-size: clamp(21px, 3.3vh, 28px); }
-    .app.scientific .result.len-xl { font-size: clamp(17px, 2.7vh, 22px); }
+    .app.scientific .result.len-md { font-size: clamp(24px, 4vh, 34px); }
+    .app.scientific .result.len-lg { font-size: clamp(20px, 3.2vh, 28px); }
+    .app.scientific .result.len-xl { font-size: clamp(16px, 2.6vh, 22px); }
 
-    /* Frosted Glass History Sheet */
-    .history-panel {
+    @media (max-width: 365px) {
+      .glass-icon-btn {
+        width: 30px;
+        height: 30px;
+      }
+      .mode-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .glass-chip {
+        height: 30px;
+        padding: 0 8px;
+        font-size: 10.5px;
+      }
+    }
+
+    @media (min-width: 560px) {
+      button.key {
+        height: 70px;
+      }
+      .app.scientific button.key {
+        height: 54px;
+      }
+    }
+
+    /* Overlay Glass Sheets (History & Settings) */
+    .sheet-panel {
       position: absolute;
       inset: 0;
       z-index: 20;
-      background: rgba(14, 16, 26, 0.86);
+      background: var(--panel-bg);
       backdrop-filter: blur(28px) saturate(170%);
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       display: flex;
@@ -478,31 +591,32 @@
       border-radius: inherit;
     }
 
-    .history-panel.open {
+    .sheet-panel.open {
       transform: translateY(0);
     }
 
-    .history-header {
+    .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--surface-chip-border);
+      flex-shrink: 0;
     }
 
-    .history-header h2 {
+    .sheet-header h2 {
       margin: 0;
       font-size: 17px;
       font-weight: 600;
     }
 
-    .history-list {
+    .sheet-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 18px 22px;
+      padding: 14px 16px 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .history-empty {
@@ -512,20 +626,18 @@
     }
 
     .history-item {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
       border-radius: 18px;
       padding: 12px 15px;
       text-align: right;
       cursor: pointer;
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: background 0.12s ease, transform 0.08s ease;
+      transition: transform 0.08s ease;
     }
 
     .history-item:active {
       transform: scale(0.97);
-      background: rgba(255, 255, 255, 0.18);
     }
 
     .history-expr {
@@ -540,16 +652,149 @@
       font-weight: 500;
     }
 
+    /* Settings UI */
+    .setting-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 2px 4px 0;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .theme-card:active {
+      transform: scale(0.98);
+    }
+
+    .theme-card.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .theme-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .theme-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .theme-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .theme-check {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-text);
+      opacity: 0;
+    }
+
+    .theme-card.active .theme-check {
+      opacity: 1;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--surface-chip-border);
+      background: var(--surface-chip);
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .setting-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--surface-chip-border);
+      background: rgba(120, 120, 140, 0.35);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+      padding: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .switch.on {
+      background: #34c759;
+      border-color: transparent;
+    }
+
+    .switch.on::after {
+      transform: translateX(20px);
+    }
+
     .toast {
       position: absolute;
-      top: calc(var(--safe-top) + 56px);
+      top: calc(var(--safe-top) + 52px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--surface-chip);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
+      border: 1px solid var(--surface-chip-border);
+      color: var(--text);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
@@ -566,16 +811,24 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="sunset">
   <main class="app" id="app" aria-label="iCalculator Glass">
     <div class="topbar">
-      <button class="glass-icon-btn" id="btnHistory" type="button" title="History" aria-label="History">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="14" y2="17"></line>
-        </svg>
-      </button>
+      <div class="top-left">
+        <button class="glass-icon-btn" id="btnHistory" type="button" title="History" aria-label="History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="14" y2="17"></line>
+          </svg>
+        </button>
+        <button class="glass-icon-btn" id="btnSettings" type="button" title="Settings" aria-label="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
 
       <div class="mode-pill" role="tablist" aria-label="Calculator Mode">
         <button class="mode-btn active" id="btnBasic" type="button">Basic</button>
@@ -665,15 +918,99 @@
       <button class="key op" data-action="equals" type="button">=</button>
     </div>
 
-    <aside class="history-panel" id="historyPanel" aria-label="Calculation History">
-      <div class="history-header">
+    <aside class="sheet-panel" id="historyPanel" aria-label="Calculation History">
+      <div class="sheet-header">
         <h2>History</h2>
         <div class="top-right">
           <button class="glass-chip" id="btnClearHistory" type="button">Clear</button>
           <button class="glass-chip" id="btnCloseHistory" type="button">Done</button>
         </div>
       </div>
-      <div class="history-list" id="historyList"></div>
+      <div class="sheet-body" id="historyList"></div>
+    </aside>
+
+    <aside class="sheet-panel" id="settingsPanel" aria-label="Settings">
+      <div class="sheet-header">
+        <h2>Settings</h2>
+        <button class="glass-chip" id="btnCloseSettings" type="button">Done</button>
+      </div>
+      <div class="sheet-body">
+        <div class="setting-section-title">Glass Theme</div>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-card active" data-theme-choice="sunset" type="button">
+            <div class="theme-info">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #ff7b29, #1d2254 55%, #38bdf8);"></span>
+              <div>
+                <div class="theme-name">iPhone Sunset</div>
+                <div class="theme-desc">Classic dark frosted glass &amp; amber</div>
+              </div>
+            </div>
+            <span class="theme-check">✓</span>
+          </button>
+
+          <button class="theme-card" data-theme-choice="crystal" type="button">
+            <div class="theme-info">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #ffffff, #bae6fd 55%, #fbcfe8);"></span>
+              <div>
+                <div class="theme-name">Crystal Clear Light</div>
+                <div class="theme-desc">Bright icy transparent white glass</div>
+              </div>
+            </div>
+            <span class="theme-check">✓</span>
+          </button>
+
+          <button class="theme-card" data-theme-choice="aurora" type="button">
+            <div class="theme-info">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #10b981, #062a33 55%, #22d3ee);"></span>
+              <div>
+                <div class="theme-name">Emerald Aurora</div>
+                <div class="theme-desc">Northern lights teal &amp; mint glass</div>
+              </div>
+            </div>
+            <span class="theme-check">✓</span>
+          </button>
+
+          <button class="theme-card" data-theme-choice="rosegold" type="button">
+            <div class="theme-info">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #f472b6, #271022 55%, #fb7185);"></span>
+              <div>
+                <div class="theme-name">Rose Gold</div>
+                <div class="theme-desc">Warm plum glass &amp; coral accents</div>
+              </div>
+            </div>
+            <span class="theme-check">✓</span>
+          </button>
+
+          <button class="theme-card" data-theme-choice="obsidian" type="button">
+            <div class="theme-info">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #27272a, #000000 65%, #ff9f0a);"></span>
+              <div>
+                <div class="theme-name">AMOLED Obsidian</div>
+                <div class="theme-desc">Pure black OLED glass &amp; orange</div>
+              </div>
+            </div>
+            <span class="theme-check">✓</span>
+          </button>
+        </div>
+
+        <div class="setting-section-title">Display &amp; Feel</div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Full Screen (Hide Status Bar)</div>
+            <div class="setting-sub">Immersive edge-to-edge mode</div>
+          </div>
+          <button class="switch" id="toggleImmersive" type="button" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Key Vibration</div>
+            <div class="setting-sub">Haptic feedback on button tap</div>
+          </div>
+          <button class="switch on" id="toggleHaptic" type="button" role="switch" aria-checked="true"></button>
+        </div>
+      </div>
     </aside>
 
     <div class="toast" id="toast"></div>
@@ -697,12 +1034,35 @@
       const btnClearHistory = document.getElementById("btnClearHistory");
       const historyPanel = document.getElementById("historyPanel");
       const historyList = document.getElementById("historyList");
+      const btnSettings = document.getElementById("btnSettings");
+      const btnCloseSettings = document.getElementById("btnCloseSettings");
+      const settingsPanel = document.getElementById("settingsPanel");
+      const themeCards = document.querySelectorAll("[data-theme-choice]");
+      const toggleImmersive = document.getElementById("toggleImmersive");
+      const toggleHaptic = document.getElementById("toggleHaptic");
       const btnInv = document.getElementById("btnInv");
       const btnClear = document.getElementById("btnClear");
       const toastEl = document.getElementById("toast");
       const opButtons = document.querySelectorAll("[data-op]");
 
       const STORAGE_KEY = "icalculator_glass_history_v1";
+      const SETTINGS_KEY = "icalculator_glass_settings_v1";
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            theme: parsed.theme || "sunset",
+            immersive: Boolean(parsed.immersive),
+            haptic: parsed.haptic !== undefined ? Boolean(parsed.haptic) : true,
+          };
+        } catch {
+          return { theme: "sunset", immersive: false, haptic: true };
+        }
+      }
+
+      const prefs = loadSettings();
 
       const state = {
         expr: "",
@@ -716,7 +1076,53 @@
         history: loadHistory(),
       };
 
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(prefs));
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      function applyTheme(themeId) {
+        prefs.theme = themeId;
+        document.body.setAttribute("data-theme", themeId);
+        themeCards.forEach((c) => {
+          c.classList.toggle("active", c.dataset.themeChoice === themeId);
+        });
+        try {
+          if (window.AndroidBridge && window.AndroidBridge.setLightSystemBars) {
+            window.AndroidBridge.setLightSystemBars(themeId === "crystal");
+          }
+        } catch {
+          // Ignore outside Android
+        }
+        saveSettings();
+      }
+
+      function applyImmersive(enabled) {
+        prefs.immersive = enabled;
+        toggleImmersive.classList.toggle("on", enabled);
+        toggleImmersive.setAttribute("aria-checked", String(enabled));
+        try {
+          if (window.AndroidBridge && window.AndroidBridge.setImmersive) {
+            window.AndroidBridge.setImmersive(enabled);
+          }
+        } catch {
+          // Ignore outside Android
+        }
+        saveSettings();
+      }
+
+      function applyHapticPref(enabled) {
+        prefs.haptic = enabled;
+        toggleHaptic.classList.toggle("on", enabled);
+        toggleHaptic.setAttribute("aria-checked", String(enabled));
+        saveSettings();
+      }
+
       function triggerHaptic() {
+        if (!prefs.haptic) return;
         try {
           if (window.AndroidBridge && window.AndroidBridge.haptic) {
             window.AndroidBridge.haptic();
@@ -752,7 +1158,6 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1500);
       }
 
-      // Format numbers cleanly; use uppercase 'E' for scientific notation so lowercase 'e' stays Euler's constant
       function formatNumber(num) {
         if (!Number.isFinite(num)) {
           throw new Error(Number.isNaN(num) ? "Invalid calculation" : "Overflow");
@@ -792,7 +1197,6 @@
               if (dotCount > 1) throw new Error("Invalid number");
               numStr += s[i++];
             }
-            // Only uppercase 'E' is scientific notation; lowercase 'e' is always Euler's constant
             if (i < s.length && s[i] === "E") {
               const next = s[i + 1];
               if (
@@ -1190,7 +1594,6 @@
           return;
         }
 
-        // Case 1: entire expression is a single number
         if (/^-?\d*\.?\d+$/.test(state.expr)) {
           if (state.expr === "0") return;
           state.expr = state.expr.startsWith("-") ? state.expr.slice(1) : `-${state.expr}`;
@@ -1198,7 +1601,6 @@
           return;
         }
 
-        // Case 2: trailing wrapped negative (-number)
         const wrappedMatch = state.expr.match(/^(.*)\(-(\d*\.?\d+)\)$/);
         if (wrappedMatch) {
           state.expr = wrappedMatch[1] + wrappedMatch[2];
@@ -1206,7 +1608,6 @@
           return;
         }
 
-        // Case 3: trailing unsigned number after an operator or '('
         const opNumMatch = state.expr.match(/^(.*[+−×÷^(])(\d*\.?\d+)$/);
         if (opNumMatch) {
           state.expr = `${opNumMatch[1]}(-${opNumMatch[2]})`;
@@ -1214,7 +1615,6 @@
           return;
         }
 
-        // Case 4: trailing operator or open paren
         const last = state.expr.slice(-1);
         if (BINARY_OPS.has(last) || last === "(") {
           state.expr += "(-";
@@ -1429,7 +1829,11 @@
         showToast("Copy unavailable");
       }
 
-      window.closeHistoryIfOpen = () => {
+      window.closeOverlayIfOpen = () => {
+        if (settingsPanel.classList.contains("open")) {
+          settingsPanel.classList.remove("open");
+          return true;
+        }
         if (historyPanel.classList.contains("open")) {
           historyPanel.classList.remove("open");
           return true;
@@ -1452,6 +1856,11 @@
         }
         if (btn.dataset.mem) {
           handleMemory(btn.dataset.mem);
+          return;
+        }
+        if (btn.dataset.themeChoice) {
+          applyTheme(btn.dataset.themeChoice);
+          showToast("Theme updated");
           return;
         }
         switch (btn.dataset.action) {
@@ -1505,6 +1914,7 @@
 
       btnHistory.addEventListener("click", () => {
         renderHistory();
+        settingsPanel.classList.remove("open");
         historyPanel.classList.add("open");
       });
 
@@ -1517,6 +1927,23 @@
         saveHistory();
         renderHistory();
         showToast("History cleared");
+      });
+
+      btnSettings.addEventListener("click", () => {
+        historyPanel.classList.remove("open");
+        settingsPanel.classList.add("open");
+      });
+
+      btnCloseSettings.addEventListener("click", () => {
+        settingsPanel.classList.remove("open");
+      });
+
+      toggleImmersive.addEventListener("click", () => {
+        applyImmersive(!prefs.immersive);
+      });
+
+      toggleHaptic.addEventListener("click", () => {
+        applyHapticPref(!prefs.haptic);
       });
 
       document.addEventListener("keydown", (e) => {
@@ -1549,10 +1976,13 @@
         } else if (k === "Backspace") {
           backspace();
         } else if (k === "Escape") {
-          clearAll();
+          if (!window.closeOverlayIfOpen()) clearAll();
         }
       });
 
+      applyTheme(prefs.theme);
+      applyImmersive(prefs.immersive);
+      applyHapticPref(prefs.haptic);
       renderHistory();
       updateDisplay();
     })();
