@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Frosted glass calculator card -->
+    <path
+        android:fillAlpha="0.24"
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,22 L75,22 A11,11 0 0 1 86,33 L86,75 A11,11 0 0 1 75,86 L33,86 A11,11 0 0 1 22,75 L22,33 A11,11 0 0 1 33,22 Z"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5" />
+
+    <!-- Top glass display strip -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,29 L76,29 A4,4 0 0 1 80,33 L80,41 A4,4 0 0 1 76,45 L32,45 A4,4 0 0 1 28,41 L28,33 A4,4 0 0 1 32,29 Z"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.8" />
+
+    <!-- Button 1: Plus (top-left glass circle) -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,58m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.8" />
+    <path
+        android:pathData="M35.5,58h7M39,54.5v7"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+
+    <!-- Button 2: Minus (top-right glass circle) -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFF"
+        android:pathData="M69,58m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.8" />
+    <path
+        android:pathData="M65.5,58h7"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+
+    <!-- Button 3: Multiply (bottom-left glass circle) -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,74m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.8" />
+    <path
+        android:pathData="M36.3,71.3l5.4,5.4M41.7,71.3l-5.4,5.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+
+    <!-- Button 4: Equals (bottom-right iPhone orange glass circle) -->
+    <path
+        android:fillAlpha="0.95"
+        android:fillColor="#FF9F0A"
+        android:pathData="M69,74m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#FFE2B3"
+        android:strokeWidth="0.9" />
+    <path
+        android:pathData="M65.5,72.2h7M65.5,75.8h7"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+
+</vector>
